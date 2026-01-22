@@ -1,0 +1,189 @@
+.about-page {
+  padding: 40px 20px;
+  min-height: calc(100vh - 200px);
+  transition: background-color 0.3s;
+}
+
+body.dark-mode .about-page {
+  background-color: #1a1a1a;
+  color: white;
+}
+
+.about-hero {
+  text-align: center;
+  padding: 60px 20px;
+  margin-bottom: 40px;
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  border-radius: 8px;
+  color: white;
+}
+
+.about-hero h1 {
+  font-size: 48px;
+  margin: 0 0 20px;
+}
+
+.about-hero .subtitle {
+  font-size: 20px;
+  margin: 0;
+  opacity: 0.95;
+}
+
+.about-content {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.about-section {
+  margin-bottom: 60px;
+  background: white;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode .about-section {
+  background: #2a2a2a;
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.about-section h2 {
+  font-size: 32px;
+  margin: 0 0 25px;
+  color: #ff6b35;
+  border-bottom: 3px solid #ff6b35;
+  padding-bottom: 15px;
+}
+
+.about-section p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #666;
+  margin: 0 0 15px;
+}
+
+body.dark-mode .about-section p {
+  color: #ccc;
+}
+
+.about-section p:last-child {
+  margin-bottom: 0;
+}
+
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.reason-card {
+  text-align: center;
+  padding: 25px;
+  background: #f9f9f9;
+  border-radius: 6px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+body.dark-mode .reason-card {
+  background: #333;
+}
+
+.reason-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.reason-icon {
+  font-size: 36px;
+  color: #ff6b35;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.reason-card h3 {
+  font-size: 18px;
+  margin: 0 0 10px;
+  color: #333;
+}
+
+body.dark-mode .reason-card h3 {
+  color: white;
+}
+
+.reason-card p {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+body.dark-mode .reason-card p {
+  color: #aaa;
+}
+
+.stats-section {
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  color: white;
+}
+
+body.dark-mode .stats-section {
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+}
+
+.stats-section h2 {
+  color: white;
+  border-bottom-color: rgba(255, 255, 255, 0.3);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+}
+
+.stat-number {
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.stat-label {
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  .about-hero h1 {
+    font-size: 32px;
+  }
+
+  .about-hero .subtitle {
+    font-size: 16px;
+  }
+
+  .about-section {
+    padding: 25px;
+    margin-bottom: 30px;
+  }
+
+  .about-section h2 {
+    font-size: 24px;
+  }
+
+  .reasons-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
