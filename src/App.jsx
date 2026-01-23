@@ -36,6 +36,18 @@ function App() {
     if (savedCart) {
       setCart(JSON.parse(savedCart));
     }
+
+    // Listen for user/admin status changes from other tabs or AdminDashboard
+    const handleStorageChange = (e) => {
+      if (e.key === 'user' && e.newValue) {
+        const updatedUser = JSON.parse(e.newValue);
+        setUser(updatedUser);
+        setIsAdmin(updatedUser.isAdmin || false);
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
   }, []);
 
   const handleAddToCart = (product) => {

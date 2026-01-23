@@ -780,6 +780,15 @@ export default function AdminDashboard({ user, onUserUpdate }) {
                                   u.id === editingUserId ? editUserForm : u
                                 );
                                 setUsers(updatedUsers);
+                                
+                                // Nếu cập nhật user đang online, update localStorage và App state
+                                const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+                                if (currentUser.id === editingUserId) {
+                                  const updatedUser = editUserForm;
+                                  localStorage.setItem('user', JSON.stringify(updatedUser));
+                                  onUserUpdate(updatedUser);
+                                }
+                                
                                 setIsSaving(true);
                                 setSaveMessage('✓ Tài khoản đã được cập nhật!');
                                 setTimeout(() => {
@@ -848,6 +857,18 @@ export default function AdminDashboard({ user, onUserUpdate }) {
                                   u.id === user.id ? {...u, isAdmin: !u.isAdmin} : u
                                 );
                                 setUsers(updatedUsers);
+                                
+                                // Lưu vào localStorage
+                                localStorage.setItem('registeredAccounts', JSON.stringify(updatedUsers));
+                                
+                                // Nếu user đó đang online (là logged in user), update state ở App.jsx
+                                const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+                                if (currentUser.id === user.id) {
+                                  const updatedUser = {...currentUser, isAdmin: !user.isAdmin};
+                                  localStorage.setItem('user', JSON.stringify(updatedUser));
+                                  onUserUpdate(updatedUser);
+                                }
+                                
                                 setIsSaving(true);
                                 setSaveMessage(user.isAdmin ? '✓ Đã gỡ quyền Admin!' : '✓ Đã cấp quyền Admin!');
                                 setTimeout(() => {
